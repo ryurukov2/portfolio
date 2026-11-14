@@ -1,28 +1,20 @@
-import { Projects } from "./components/Projects";
-
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
 import ContactForm from "./components/ContactForm";
-import MainLayout from "./components/MainLayout";
-import About from "./components/About";
-import { BrowserRouter } from "react-router-dom";
+import Footer from "./components/Footer";
 
 function App() {
-
   return (
-    <div className="App bg-gray-900 text-white">
-      <BrowserRouter>
-        <MainLayout>
-          <div id="about">
-            <About />
-          </div>
-          <div id="projects" className="text-center">
-            <Projects/>
-          </div>
-          <div id="contact">
-            <ContactForm />
-          </div>
-        </MainLayout>
-      </BrowserRouter>
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Projects />
+        <ContactForm />
+      </main>
+      <Footer />
+    </>
   );
 }
 
