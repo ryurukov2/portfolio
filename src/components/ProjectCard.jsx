@@ -1,134 +1,71 @@
-import { GhButton } from "./GhButton";
-import {
-  BiLogoCss3,
-  BiLogoReact,
-  BiLogoTailwindCss,
-  BiLogoDjango,
-  BiLogoJavascript,
-  BiLogoHtml5,
-} from "react-icons/bi";
-import { SiSqlite, SiNginx } from "react-icons/si";
-const iconMap = {
-  BiLogoReact: BiLogoReact,
-  BiLogoTailwindCss: BiLogoTailwindCss,
-  BiLogoDjango: BiLogoDjango,
-  BiLogoJavascript: BiLogoJavascript,
-  BiLogoCss3: BiLogoCss3,
-  BiLogoHtml5: BiLogoHtml5,
-  SiSqlite: SiSqlite,
-  SiNginx: SiNginx,
-};
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import TechBadge from "./TechBadge";
 
-function GhButtonsLayout({
-  technologies,
-  icons,
-  githubLinks,
-  handleMouseLeaveCard,
-}) {
+const ProjectCard = ({ project, onOpen }) => {
+  const { title, summary, technologies, repos, liveLink, image } = project;
   return (
-    <div className="flex w-full items-center justify-items-center space-x-4">
-      {icons.length === 1 ? (
-        <div className="grow justify-items-center">
-          <GhButton
-            handleMouseLeaveCard={handleMouseLeaveCard}
-            text={"Code repository"}
-            target={githubLinks[0]}
-          />
-          <div className="flex flex-row flex-wrap justify-evenly">
-            {icons[0]?.map((Icon, idx) => {
-              const Ic = iconMap[Icon];
-              return <Ic key={idx} />;
-            })}
+    <article
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-slate-500 hover:shadow-2xl hover:shadow-black/40"
+      onClick={onOpen}
+    >
+      <div className="aspect-video overflow-hidden border-b border-line bg-surface-2">
+        <img
+          src={image}
+          alt={`${title} screenshot`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="text-xl font-semibold text-white">
+          <button
+            type="button"
+            className="text-left focus:outline-none focus-visible:underline"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpen();
+            }}
+          >
+            {title}
+          </button>
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{summary}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {technologies.map((t) => (
+            <TechBadge key={t} name={t} />
+          ))}
+        </div>
+        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+          <span className="text-sm font-medium text-accent">View details →</span>
+          <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+            {repos.map((r) => (
+              <a
+                key={r.url}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${r.label} repository`}
+                aria-label={`${title} ${r.label} repository`}
+                className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-surface-2 hover:text-white"
+              >
+                <FaGithub className="h-4 w-4" />
+                {r.label}
+              </a>
+            ))}
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Live project"
+              aria-label={`${title} live`}
+              className="rounded-md p-2 text-slate-400 transition hover:bg-surface-2 hover:text-white"
+            >
+              <FaExternalLinkAlt className="h-4 w-4" />
+            </a>
           </div>
         </div>
-      ) : (
-        <>
-          <div className="grow justify-items-center">
-            <GhButton
-              handleMouseLeaveCard={handleMouseLeaveCard}
-              text={"Frontend Code"}
-              target={githubLinks[0]}
-            />
-            <div className="flex flex-row flex-wrap justify-evenly">
-              {icons[0]?.map((Icon, idx) => {
-                const Ic = iconMap[Icon];
-                return <Ic key={idx} />;
-              })}
-            </div>
-          </div>
-          <div className="grow">
-            <GhButton
-              handleMouseLeaveCard={handleMouseLeaveCard}
-              text={"Backend Code"}
-              target={githubLinks[1]}
-            />
-            <div className="flex flex-row flex-wrap justify-evenly">
-              {icons[1]?.map((Icon, idx) => {
-                const Ic = iconMap[Icon];
-                return <Ic key={idx} />;
-              })}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-const ProjectCard = ({
-  title,
-  summary,
-  technologies,
-  icons,
-  githubLinks,
-  liveLink,
-  images,
-  demo,
-  setIsClickedOn,
-  handleMouseEnterCard,
-  handleMouseLeaveCard,
-  BiLogoReact,
-  index,
-  projectImg
-}) => {
-  return (
-    <div
-      className="flex max-w-md h-full relative flex-wrap text-center bg-gray-600 text-white p-6 rounded-lg hover:shadow-lg duration-300 ease-in-out transition-all delay-100 border-gray-600 border-4 hover:border-gray-400"
-      // hover:max-w-full hover:h-full
-    >
-      <h1 className="whitespace-normal m-auto">{title}</h1>
-      <img
-        src={projectImg}
-        alt="img"
-        className="max-h-48 object-contain m-auto"
-      />
-      <div className="grow p-4">
-        <button
-          className="bg-green-700 px-4 py-2 rounded-md"
-          onMouseOver={(e) => {
-            e.stopPropagation();
-            handleMouseLeaveCard();
-          }}
-        >
-          <a target="_blank" href={liveLink} className="text-blue-300" onClick={(e)=>{
-            e.stopPropagation();
-          }
-          }onMouseOver={(e)=>{
-            e.stopPropagation();
-            handleMouseLeaveCard();
-          }}>
-            View the project live
-          </a>
-        </button>
       </div>
-      <GhButtonsLayout
-        technologies={technologies}
-        icons={icons}
-        githubLinks={githubLinks}
-        handleMouseLeaveCard={handleMouseLeaveCard}
-        key={index}
-      />
-      <div className="whitespace-normal m-auto">{summary}</div>
-    </div>
+    </article>
   );
 };
 
