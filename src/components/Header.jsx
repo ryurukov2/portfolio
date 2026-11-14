@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaEnvelope, FaBars, FaTimes } from "react-icons/fa";
 
 const sections = [
@@ -14,6 +14,7 @@ const Header = () => {
   const [active, setActive] = useState("about");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const prevActive = useRef(active);
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,6 +31,19 @@ const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Keep the URL hash in sync with the section in view, so a refresh
+  // returns to where the user actually is. The top section gets no hash.
+  useEffect(() => {
+    // Only act on real section changes, so an incoming link like /#contact
+    // isn't cleared on load before the browser has scrolled to it.
+    if (active === prevActive.current) return;
+    prevActive.current = active;
+    const hash = active === sections[0].id ? "" : `#${active}`;
+    if (window.location.hash !== hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search + hash);
+    }
+  }, [active]);
 
   const linkClass = (id) =>
     `relative px-1 py-1 text-sm font-medium transition hover:text-white ${
