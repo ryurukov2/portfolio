@@ -89,7 +89,7 @@ const ProjectModal = ({ project, onClose }) => {
 
         <div className="flex flex-wrap gap-3 border-t border-line bg-surface p-4 sm:px-8">
           <a href={liveLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            <FaExternalLinkAlt className="h-3.5 w-3.5" /> View live
+            <FaExternalLinkAlt className="h-3.5 w-3.5" /> {project.liveLabel ?? "View live"}
           </a>
           {repos.map((r) => (
             <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">

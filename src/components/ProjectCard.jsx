@@ -56,8 +56,8 @@ const ProjectCard = ({ project, onOpen }) => {
               href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
-              title="Live project"
-              aria-label={`${title} live`}
+              title={project.liveLabel ?? "Live project"}
+              aria-label={`${title}: ${project.liveLabel ?? "live"}`}
               className="rounded-md p-2 text-slate-400 transition hover:bg-surface-2 hover:text-white"
             >
               <FaExternalLinkAlt className="h-4 w-4" />
