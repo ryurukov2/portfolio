@@ -58,7 +58,7 @@ const Header = () => {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a href="#about" className="flex items-center gap-2 font-bold text-white">
-          <img src="/logo.png" alt="" className="h-8 w-8 rounded" />
+          <img src="/logo-64.png" alt="" width="32" height="32" className="h-8 w-8 rounded" />
           <span>Radoslav Yurukov</span>
         </a>
 
