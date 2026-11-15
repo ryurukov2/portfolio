@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaTimes, FaLock } from "react-icons/fa";
 import TechBadge from "./TechBadge";
 
 const ProjectModal = ({ project, onClose }) => {
@@ -88,14 +88,21 @@ const ProjectModal = ({ project, onClose }) => {
         </div>
 
         <div className="flex flex-wrap gap-3 border-t border-line bg-surface p-4 sm:px-8">
-          <a href={liveLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            <FaExternalLinkAlt className="h-3.5 w-3.5" /> {project.liveLabel ?? "View live"}
-          </a>
+          {liveLink && (
+            <a href={liveLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <FaExternalLinkAlt className="h-3.5 w-3.5" /> {project.liveLabel ?? "View live"}
+            </a>
+          )}
           {repos.map((r) => (
             <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
               <FaGithub /> {r.label === "Code" ? "Source code" : `${r.label} repo`}
             </a>
           ))}
+          {repos.length === 0 && project.sourceNote && (
+            <span className="inline-flex items-center gap-2 px-2 text-sm text-slate-400">
+              <FaLock className="h-3.5 w-3.5" /> {project.sourceNote}
+            </span>
+          )}
         </div>
       </div>
     </div>

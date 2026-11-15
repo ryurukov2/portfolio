@@ -1,4 +1,4 @@
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
 import TechBadge from "./TechBadge";
 
 const ProjectCard = ({ project, onOpen }) => {
@@ -38,6 +38,11 @@ const ProjectCard = ({ project, onOpen }) => {
         <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
           <span className="text-sm font-medium text-accent">View details →</span>
           <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+            {repos.length === 0 && project.sourceNote && (
+              <span className="mr-1 inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-slate-500" title={project.sourceNote}>
+                <FaLock className="h-3 w-3" /> Private source
+              </span>
+            )}
             {repos.map((r) => (
               <a
                 key={r.url}
@@ -52,7 +57,7 @@ const ProjectCard = ({ project, onOpen }) => {
                 {r.label}
               </a>
             ))}
-            <a
+            {liveLink && <a
               href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
@@ -61,7 +66,7 @@ const ProjectCard = ({ project, onOpen }) => {
               className="rounded-md p-2 text-slate-400 transition hover:bg-surface-2 hover:text-white"
             >
               <FaExternalLinkAlt className="h-4 w-4" />
-            </a>
+            </a>}
           </div>
         </div>
       </div>
