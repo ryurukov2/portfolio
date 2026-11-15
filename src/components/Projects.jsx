@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 import { useReveal } from "../hooks/useReveal";
+import { finishInitialScroll } from "../lib/initialScroll";
 
 // Loaded at runtime from public/projects.json (served as /projects.json), so links,
 // text and screenshots in public/images/ can be changed on the server without a rebuild.
@@ -37,13 +38,11 @@ const Projects = () => {
         setError(true);
       });
   }, []);
-  // The browser jumps to a URL hash (e.g. /#contact) before the cards exist, and their
-  // arrival pushes the target down. Re-scroll once they've rendered.
+  // Once the cards are in (or failed to load), the page has its final height:
+  // scroll to the section from the URL the page was opened with. See lib/initialScroll.js.
   useEffect(() => {
-    if (!projects) return;
-    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
-    if (target && target.id !== "about") target.scrollIntoView({ behavior: "auto" });
-  }, [projects]);
+    if (projects || error) finishInitialScroll();
+  }, [projects, error]);
 
   const close = useCallback(() => setSelected(null), []);
   const ref = useReveal();

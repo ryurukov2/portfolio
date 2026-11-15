@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaGithub, FaEnvelope, FaBars, FaTimes } from "react-icons/fa";
+import { onInitialScrollDone } from "../lib/initialScroll";
 
 const sections = [
   { id: "about", label: "About" },
@@ -14,7 +15,7 @@ const Header = () => {
   const [active, setActive] = useState("about");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const prevActive = useRef(active);
+  const [syncHash, setSyncHash] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -29,21 +30,27 @@ const Header = () => {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const unsubscribe = onInitialScrollDone(() => {
+      onScroll(); // re-read the section after the initial jump
+      setSyncHash(true);
+    });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      unsubscribe();
+    };
   }, []);
 
   // Keep the URL hash in sync with the section in view, so a refresh
   // returns to where the user actually is. The top section gets no hash.
+  // Waits until the page has done its initial scroll (see lib/initialScroll.js), so
+  // the hash can't be rewritten from a scroll position the page is still settling into.
   useEffect(() => {
-    // Only act on real section changes, so an incoming link like /#contact
-    // isn't cleared on load before the browser has scrolled to it.
-    if (active === prevActive.current) return;
-    prevActive.current = active;
+    if (!syncHash) return;
     const hash = active === sections[0].id ? "" : `#${active}`;
     if (window.location.hash !== hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search + hash);
     }
-  }, [active]);
+  }, [active, syncHash]);
 
   const linkClass = (id) =>
     `relative px-1 py-1 text-sm font-medium transition hover:text-white ${
