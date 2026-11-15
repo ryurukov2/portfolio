@@ -9,12 +9,12 @@ const ProjectCard = ({ project, onOpen }) => {
       onClick={onOpen}
     >
       <div className="aspect-video overflow-hidden border-b border-line bg-surface-2">
-        <img
+        {image && <img
           src={image}
           alt={`${title} screenshot`}
           loading="lazy"
           className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-        />
+        />}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-semibold text-white">

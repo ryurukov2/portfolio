@@ -59,7 +59,7 @@ const ProjectModal = ({ project, onClose }) => {
         </button>
 
         <div className="overflow-y-auto">
-          <img src={image} alt={`${title} screenshot`} className="w-full border-b border-line bg-surface-2 object-contain" />
+          {image && <img src={image} alt={`${title} screenshot`} className="w-full border-b border-line bg-surface-2 object-contain" />}
           <div className="space-y-6 p-6 sm:p-8">
             <h2 id="project-modal-title" className="text-2xl font-bold text-white sm:text-3xl">{title}</h2>
 
