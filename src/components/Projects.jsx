@@ -57,7 +57,7 @@ const Projects = () => {
         <p className="mt-3 max-w-2xl text-slate-400">
           Click a project to read more about how it works, try a demo, or browse the code.
         </p>
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <div className="project-grid mt-12">
           {projects?.map((project) => (
             <ProjectCard key={project.id} project={project} onOpen={() => setSelected(project)} />
           ))}

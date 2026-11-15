@@ -66,32 +66,6 @@
   },
   {
     "id": 3,
-    "title": "Project Tracker",
-    "summary": "A website where users can add projects and tasks with various importance and track their progress. It supports CRUD operations and uses token authentication.",
-    "technologies": [
-      "React",
-      "Tailwind",
-      "Django",
-      "SQLite"
-    ],
-    "repos": [
-      {
-        "label": "Frontend",
-        "url": "https://github.com/ryurukov2/learningReact-REST"
-      },
-      {
-        "label": "Backend",
-        "url": "https://github.com/ryurukov2/React-REST-backend"
-      }
-    ],
-    "liveLink": "https://ryurukov2.github.io/learningReact-REST/",
-    "image": "projectTracker.png",
-    "extendedSummary": "Project tracker is a website that allows users to add, edit, delete, set the importance of and manage various tasks for projects they are building. Users can add other users to their project so that all of them see the same tasks for each project and everyone can work on the same tasks and be updated about their status. It also has analytics for the projects each user is assigned to, showing what percentage of the tasks are completed and how many tasks of each level of importance there are. It has custom Auth functionality allowing for sign-ups and logins as well as a modern interface.",
-    "exampleData": "To test the functionality of the website, you can log in with the following username and password: Username - testuser; Password - testpass",
-    "hostedOn": "Github Pages for the front-end and Pythonanywhere for the back-end."
-  },
-  {
-    "id": 4,
     "title": "Portfolio",
     "summary": "The website you are currently on! It is a simple website built with React and tailwind CSS for the purpose of showcasing my personal projects.",
     "technologies": [
@@ -112,7 +86,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 5,
+    "id": 4,
     "title": "Summarizer extension",
     "summary": "This is a Chrome extension which allows you to paste long text such as an article and summarizes it for you using ChatGPT. It supports logging in via Google through Oauth and uses a Django backend.",
     "technologies": [

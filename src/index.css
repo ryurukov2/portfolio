@@ -13,6 +13,9 @@
   .btn-primary { @apply btn bg-accent text-bg hover:bg-accent-soft; }
   .btn-ghost { @apply btn border border-line text-slate-200 hover:border-slate-500 hover:bg-surface-2; }
   .section-title { @apply text-3xl sm:text-4xl font-bold tracking-tight text-white; }
+  /* Two columns on desktop; a leftover last card is centred instead of sitting alone on the left. */
+  .project-grid { @apply grid gap-8 md:grid-cols-2; }
+  .project-grid > :last-child:nth-child(odd) { @apply md:col-span-2 md:mx-auto md:w-[calc(50%-1rem)]; }
   .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-slate-100 placeholder-slate-500 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30; }
 }
 
