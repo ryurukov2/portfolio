@@ -1,5 +1,5 @@
 import { BiLogoCss3, BiLogoReact, BiLogoTailwindCss, BiLogoDjango, BiLogoJavascript, BiLogoHtml5 } from "react-icons/bi";
-import { SiSqlite, SiNginx, SiGo, SiGithubactions } from "react-icons/si";
+import { SiSqlite, SiNginx, SiGo, SiGithubactions, SiPython, SiOpenai } from "react-icons/si";
 
 export const techIcons = {
   React: BiLogoReact,
@@ -12,4 +12,6 @@ export const techIcons = {
   Nginx: SiNginx,
   Go: SiGo,
   "GitHub Actions": SiGithubactions,
+  Python: SiPython,
+  OpenAI: SiOpenai,
 };

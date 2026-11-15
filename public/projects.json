@@ -23,6 +23,24 @@
   },
   {
     "id": 1,
+    "title": "Student",
+    "summary": "A study assistant that answers multiple-choice questions from a screenshot using your own course materials, and checks that every answer is backed by a real quote from them.",
+    "technologies": [
+      "Python",
+      "Claude API",
+      "OpenAI",
+      "Tesseract OCR"
+    ],
+    "repos": [],
+    "sourceNote": "Source code is private, available on request.",
+    "liveLink": "https://github.com/ryurukov2/solver/releases",
+    "liveLabel": "Download",
+    "image": "student.png",
+    "extendedSummary": "Student turns a folder of course materials (PDF and DOCX lecture notes, including scanned pages through OCR) into a searchable index, then answers practice questions shown in a screenshot. It reads every question and its options off the image, finds the most relevant passages with BM25 search, and asks a language model to choose an answer and quote the passage that supports it. The quote is then checked against the original documents, so an answer that isn't really grounded in the materials is flagged instead of trusted. Finally it uses OCR and fuzzy matching to locate the chosen option on the screenshot and box it, colour-coded by confidence. It supports several backends (the Claude API, Claude Code and OpenAI), handles screenshots with several questions at once by answering them in parallel, and can score itself against a set of questions with known answers to compare models and settings. It runs on Linux and Windows, with a Windows installer.",
+    "exampleData": "The screenshot shows a real run on a sample question and a page of sample networking notes: the tool picks B, cites the exact sentence from the PDF that supports it, verifies the quote, and boxes the answer on the image. Builds for Linux and Windows are on the releases page."
+  },
+  {
+    "id": 2,
     "title": "Crypto Wallet Tracker",
     "summary": "A website for tracking crypto wallets, showing current values, profit/loss information and transaction history. It uses data from multiple free APIs to calculate the information needed.",
     "technologies": [
@@ -45,7 +63,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 2,
+    "id": 3,
     "title": "Go Password Manager",
     "summary": "An offline password manager for the terminal. Credentials are encrypted with AES-256-GCM using a key derived from a master password that is never stored.",
     "technologies": [
@@ -65,7 +83,7 @@
     "exampleData": "Download the binary for your system from the v2.0.0 release and run it in a terminal. On the first run you choose a master password, then type 'help' to see the commands. On Linux or macOS, make it executable first with chmod +x."
   },
   {
-    "id": 3,
+    "id": 4,
     "title": "Portfolio",
     "summary": "The website you are currently on! It is a simple website built with React and tailwind CSS for the purpose of showcasing my personal projects.",
     "technologies": [
@@ -86,7 +104,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 4,
+    "id": 5,
     "title": "Summarizer extension",
     "summary": "This is a Chrome extension which allows you to paste long text such as an article and summarizes it for you using ChatGPT. It supports logging in via Google through Oauth and uses a Django backend.",
     "technologies": [
