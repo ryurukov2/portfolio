@@ -4,7 +4,7 @@ import { GITHUB_URL } from "./Header";
 const Hero = () => (
   <section id="about" className="relative overflow-hidden">
     <div className="pointer-events-none absolute -top-40 left-1/2 h-[28rem] w-[48rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-    <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-28">
       <p className="mb-4 font-semibold text-accent">Hi! I&apos;m</p>
       <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl">Radoslav Yurukov</h1>
       <p className="mt-3 text-xl font-medium text-slate-400 sm:text-2xl">Software engineer · Embedded C &amp; web</p>

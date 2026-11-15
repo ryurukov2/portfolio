@@ -49,7 +49,7 @@ const Projects = () => {
   const ref = useReveal();
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="projects" className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6">
       <div ref={ref} className="reveal">
         <h2 className="section-title">
           Some of my <span className="text-accent">projects</span>
