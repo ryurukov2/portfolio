@@ -46,6 +46,26 @@
   },
   {
     "id": 2,
+    "title": "Go Password Manager",
+    "summary": "An offline password manager for the terminal. Credentials are encrypted with AES-256-GCM using a key derived from a master password that is never stored.",
+    "technologies": [
+      "Go",
+      "GitHub Actions"
+    ],
+    "repos": [
+      {
+        "label": "Code",
+        "url": "https://github.com/ryurukov2/go-password-manager"
+      }
+    ],
+    "liveLink": "https://github.com/ryurukov2/go-password-manager/releases/tag/v2.0.0",
+    "liveLabel": "Download",
+    "image": "passwordManager.png",
+    "extendedSummary": "Go Password Manager is a small command-line password manager that stores everything locally. A 256-bit key is derived from the master password with PBKDF2 (100k iterations and a random salt), and only a hash of that key is saved, so the master password itself is never stored. Each username and password is encrypted separately with AES-256-GCM, so any tampering with the vault is detected. It has an interactive shell with commands to add, get, list and delete credentials, a secure password generator, hidden password input, and crash-safe writes to owner-only files. It has no dependencies beyond the Go standard library, and GitHub Actions runs the tests and publishes binaries for Linux, macOS and Windows on every release.",
+    "exampleData": "Download the binary for your system from the v2.0.0 release and run it in a terminal. On the first run you choose a master password, then type 'help' to see the commands. On Linux or macOS, make it executable first with chmod +x."
+  },
+  {
+    "id": 3,
     "title": "Project Tracker",
     "summary": "A website where users can add projects and tasks with various importance and track their progress. It supports CRUD operations and uses token authentication.",
     "technologies": [
@@ -71,7 +91,7 @@
     "hostedOn": "Github Pages for the front-end and Pythonanywhere for the back-end."
   },
   {
-    "id": 3,
+    "id": 4,
     "title": "Portfolio",
     "summary": "The website you are currently on! It is a simple website built with React and tailwind CSS for the purpose of showcasing my personal projects.",
     "technologies": [
@@ -92,7 +112,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 4,
+    "id": 5,
     "title": "Summarizer extension",
     "summary": "This is a Chrome extension which allows you to paste long text such as an article and summarizes it for you using ChatGPT. It supports logging in via Google through Oauth and uses a Django backend.",
     "technologies": [
