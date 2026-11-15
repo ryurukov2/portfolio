@@ -42,10 +42,11 @@
   {
     "id": 2,
     "title": "Crypto Wallet Tracker",
-    "summary": "A website for tracking crypto wallets, showing current values, profit/loss information and transaction history. It uses data from multiple free APIs to calculate the information needed.",
+    "summary": "Analyses any Ethereum wallet from on-chain data: current holdings, a categorised transaction history, and cost-basis profit and loss for every token it has traded.",
     "technologies": [
       "Django",
-      "CSS",
+      "Python",
+      "aiohttp",
       "JavaScript",
       "SQLite",
       "Nginx"
@@ -58,7 +59,7 @@
     ],
     "liveLink": "https://wallet.ryurukov.dev",
     "image": "walletTracker.png",
-    "extendedSummary": "Wallet Tracker is a project that allows users to search for any wallet address on the Ethereum network and view analytics about it. It calculates realized and unrealized P/L figures based on the prices of the token at the time it was purchased, sold, and current prices. It also displays the current prices of tokens in the wallet. It uses Django Channels to pass information to the frontend upon it being calculated, then stores the last calculated values in a database for fast loading times in subsequent loads. When there is new data available, a notification icon appears next to the wallet address to let the user know they should refresh for the latest data.",
+    "extendedSummary": "Wallet Tracker takes any Ethereum address and rebuilds its history from on-chain data. It pulls the wallet's normal, internal and token transactions from Etherscan, merges them into per-transaction token movements, and detects swaps against ETH, WETH and stablecoins. Each trade is priced at the historical ETH/USD rate from the hour it happened, and the results roll up into average-cost positions with realized and unrealized P/L per token and for the whole wallet. Current prices and logos come from GeckoTerminal. All the API calls run asynchronously over one shared aiohttp session, with per-provider rate limiting and retries. Airdropped spam and phishing tokens are filtered out of balances and P/L. The first visit computes everything in the background while the page polls for progress. Later visits load the cached report instantly and refresh it when it gets stale. The parsing and P/L logic are pure functions, unit-tested separately from the API clients.",
     "exampleData": "As a test example, you can use the following address to see how the website works: 0xe1672b1b598809d01dc15f1721e879f9d9b4fb71",
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
