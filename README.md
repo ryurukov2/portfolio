@@ -1,28 +1,14 @@
 # Portfolio
 
-My personal site, live at [ryurukov.dev](https://ryurukov.dev). It's a single page with a bit about me, the projects I've built and a contact form. Built with React, Vite and Tailwind.
+The source of my personal site, [ryurukov.dev](https://ryurukov.dev): a single page with a bit about me, the projects I've built and a contact form.
 
-## Running it
+This repository is here to show how the site is made. It isn't a template meant to be cloned or hosted.
 
-```bash
-npm install
-npm run dev
-```
+## Tech
 
-The contact form sends email through [EmailJS](https://www.emailjs.com/). It needs a `.env` file in the project root:
-
-```
-VITE_EMAILJS_SERVICE_ID=...
-VITE_EMAILJS_TEMPLATE_ID=...
-VITE_EMAILJS_USER_ID=...
-```
-
-## Projects
-
-The project list lives in `public/projects.json`, and the screenshots in `public/images/`. The site loads them when the page opens, so on the server I can edit `projects.json` or swap an image without rebuilding.
-
-When replacing a screenshot, use a new filename. Browsers can hold on to the old one for a while.
-
-## Deploying
-
-`npm run build` and copy `dist/` to the server. Nginx serves it as static files.
+- **React + Vite**, styled with **Tailwind CSS**. No UI framework and no router: it's one page.
+- **Projects as data**: the project list (`public/projects.json`) and screenshots (`public/images/`) are fetched when the page loads instead of being bundled, so adding a project or swapping a screenshot doesn't need a rebuild.
+- **Project details** open in a modal with an extended description and example output, and the technology badges map to icons in `src/config/techIcons.js`.
+- **Scroll reveal** uses a small `IntersectionObserver` hook (`src/hooks/useReveal.js`) rather than an animation library.
+- **Contact form** sends email from the browser through EmailJS, so the site stays fully static with no backend.
+- Served as static files by Nginx.
