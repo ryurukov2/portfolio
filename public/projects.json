@@ -85,6 +85,28 @@
   },
   {
     "id": 4,
+    "title": "Office Tracker",
+    "summary": "An Android app for tracking time in the office with one tap: arrivals, smoke and lunch breaks, and leaving. It shows when you can go home and keeps a running monthly balance against the daily quota.",
+    "technologies": [
+      "React Native",
+      "Expo",
+      "JavaScript",
+      "Android"
+    ],
+    "repos": [
+      {
+        "label": "Code",
+        "url": "https://github.com/ryurukov2/office-track"
+      }
+    ],
+    "liveLink": "https://github.com/ryurukov2/office-track/releases",
+    "liveLabel": "Download",
+    "image": "officeTracker.png",
+    "extendedSummary": "Office Tracker replaces a stopwatch for tracking time spent in the office, built after my company started reporting turnstile time. Every action takes one tap: big in-app buttons, a lock-screen notification with action buttons, or a home-screen widget. Notification and widget taps are handled by headless background tasks, so the app never has to open. The day is stored as a list of timestamped events, and everything else is derived from them by pure functions: time worked, breaks per type, when you can leave, and a monthly balance where every workday expects the daily quota (7:40), days off are excluded and weekend work counts as overtime. A turnstile mode counts breaks spent inside the building, to match the company's report. It also has a stats screen (average arrival and leave times, break habits, streaks and a per-day chart), a day editor for fixing mistakes or adding manual corrections, reminders for forgotten breaks or check-outs, and CSV export. It's built to use almost no battery: there's no GPS or background service, reminders are single scheduled alarms, and the notification and widget only change when you tap something. All data stays on the phone.",
+    "exampleData": "The screenshot shows the Today, History and Stats screens with a sample month of data. The app is distributed as an APK built with EAS Build; download it from the releases page and install it on any Android phone."
+  },
+  {
+    "id": 5,
     "title": "Portfolio",
     "summary": "The website you are currently on! It is a simple website built with React and tailwind CSS for the purpose of showcasing my personal projects.",
     "technologies": [
@@ -105,7 +127,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 5,
+    "id": 6,
     "title": "Summarizer extension",
     "summary": "This is a Chrome extension which allows you to paste long text such as an article and summarizes it for you using ChatGPT. It supports logging in via Google through Oauth and uses a Django backend.",
     "technologies": [
