@@ -107,6 +107,27 @@
   },
   {
     "id": 5,
+    "title": "Keep Tabs",
+    "summary": "An Android app that keeps tabs on everything I own: expenses and notes in one tree of nested categories, so each car, tool or hobby has its costs, upcoming dates (insurance, inspections, oil changes) and plans in one place.",
+    "technologies": [
+      "React Native",
+      "Expo",
+      "JavaScript",
+      "SQLite",
+      "Android"
+    ],
+    "repos": [
+      {
+        "label": "Code",
+        "url": "https://github.com/ryurukov2/keep-tabs"
+      }
+    ],
+    "image": "keepTabs.png",
+    "extendedSummary": "Keep Tabs combines an expense tracker with a notes hub. Categories nest as deep or as flat as you want (Car › Golf 6 › Fuel, or just Tools), and both expenses and notes can live at any level. Totals roll up the tree, so a category shows its own spending plus everything inside it, for the month, the year or all time, with a 6-month chart. Notes come in four kinds: dates with reminders (insurance expiry, inspections, vignettes, oil changes, optionally repeating), to-dos, a wishlist with links and prices that turns into an expense when bought, and plain notes like tyre sizes or part numbers. An Upcoming screen collects every date across all categories. To cut out manual entry, bank payment notifications are parsed into amount, currency and shop; each payment lands in an inbox and a notification asks which category it belongs to, with quick-pick buttons that work without opening the app. The app remembers the shop, so the next payment there is filed automatically. Data lives in a local SQLite database with versioned migrations; the tree logic, payment parser and merchant matching are pure functions covered by unit tests. Everything stays on the phone, with CSV export and JSON backup.",
+    "exampleData": "The screenshot shows the Home, category and Upcoming screens with sample data."
+  },
+  {
+    "id": 6,
     "title": "Portfolio",
     "summary": "The website you are currently on! It is a simple website built with React and tailwind CSS for the purpose of showcasing my personal projects.",
     "technologies": [
@@ -127,7 +148,7 @@
     "hostedOn": "A Linode VPS instance behind an Nginx proxy."
   },
   {
-    "id": 6,
+    "id": 7,
     "title": "Summarizer extension",
     "summary": "This is a Chrome extension which allows you to paste long text such as an article and summarizes it for you using ChatGPT. It supports logging in via Google through Oauth and uses a Django backend.",
     "technologies": [
