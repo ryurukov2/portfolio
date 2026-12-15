@@ -108,7 +108,7 @@
   {
     "id": 5,
     "title": "Keep Tabs",
-    "summary": "An Android app that keeps tabs on everything I own: expenses and notes in one tree of nested categories, so each car, tool or hobby has its costs, upcoming dates (insurance, inspections, oil changes) and plans in one place.",
+    "summary": "An Android info hub for everything I own, where notes matter as much as money: nested spaces (Car › BMW) hold dates with reminders, to-dos, plain notes and photos next to expenses and budgets, with Revolut payments captured automatically.",
     "technologies": [
       "React Native",
       "Expo",
@@ -122,9 +122,9 @@
         "url": "https://github.com/ryurukov2/keep-tabs"
       }
     ],
-    "image": "keepTabs.png",
-    "extendedSummary": "Keep Tabs combines an expense tracker with a notes hub. Categories nest as deep or as flat as you want (Car › Golf 6 › Fuel, or just Tools), and both expenses and notes can live at any level. Totals roll up the tree, so a category shows its own spending plus everything inside it, for the month, the year or all time, with a 6-month chart. Notes come in four kinds: dates with reminders (insurance expiry, inspections, vignettes, oil changes, optionally repeating), to-dos, a wishlist with links and prices that turns into an expense when bought, and plain notes like tyre sizes or part numbers. An Upcoming screen collects every date across all categories. To cut out manual entry, bank payment notifications are parsed into amount, currency and shop; each payment lands in an inbox and a notification asks which category it belongs to, with quick-pick buttons that work without opening the app. The app remembers the shop, so the next payment there is filed automatically. Data lives in a local SQLite database with versioned migrations; the tree logic, payment parser and merchant matching are pure functions covered by unit tests. Everything stays on the phone, with CSV export and JSON backup.",
-    "exampleData": "The screenshot shows the Home, category and Upcoming screens with sample data."
+    "image": "keepTabsHub.png",
+    "extendedSummary": "Keep Tabs is a personal \"where's everything\" hub rather than an expense app. Spaces nest as deep or as flat as you want (Car › BMW › Fuel, or just Tools), and each one holds notes and expenses side by side. Notes come in four kinds: dates with reminders (insurance, inspections, vignettes, oil changes) that repeat and stay overdue until you tap Renewed, to-dos, a wishlist that turns into an expense when bought, and plain notes like tyre sizes or a VIN. Notes can carry photos, the ones you look up often can be pinned, and naming a new space \"BMW\" or \"Apartment\" offers the usual notes to add in one tap. On the money side there are recurring expenses, monthly budgets per space and totals that roll up the tree. The Home hub brings it together with search, a Needs attention list (overdue dates, spaces over budget) and the spaces themselves, and an Upcoming screen collects every date. To cut out typing, a small native Android notification listener reads Revolut payment notifications; each payment lands in an Inbox and a notification asks which category it belongs to, with quick-pick buttons that work without opening the app. The app remembers the shop, so the next payment there is filed automatically. Data lives in a local SQLite database with versioned migrations, the pure logic (tree totals, payment parser, merchant matching, reminders, budgets) is covered by unit tests, and there's JSON backup and restore plus CSV export. Everything stays on the phone.",
+    "exampleData": "The screenshot shows the Home hub, a space page and the Upcoming screen with sample data."
   },
   {
     "id": 6,
