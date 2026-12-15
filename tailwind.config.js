@@ -14,10 +14,12 @@ export default {
       keyframes: {
         "fade-in": { from: { opacity: 0 }, to: { opacity: 1 } },
         "pop-in": { from: { opacity: 0, transform: "translateY(12px) scale(.97)" }, to: { opacity: 1, transform: "none" } },
+        "sheet-in": { from: { opacity: 0, transform: "translateY(40px)" }, to: { opacity: 1, transform: "none" } },
       },
       animation: {
         "fade-in": "fade-in .2s ease-out",
         "pop-in": "pop-in .25s cubic-bezier(.2,.8,.2,1)",
+        "sheet-in": "sheet-in .3s cubic-bezier(.2,.8,.2,1)",
       },
     },
   },

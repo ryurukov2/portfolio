@@ -39,7 +39,7 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex animate-fade-in items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex animate-fade-in items-stretch justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -48,7 +48,7 @@ const ProjectModal = ({ project, onClose }) => {
         aria-modal="true"
         aria-labelledby="project-modal-title"
         tabIndex={-1}
-        className="relative flex max-h-[92vh] w-full max-w-3xl animate-pop-in flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl focus:outline-none sm:rounded-2xl"
+        className="relative flex h-full w-full animate-sheet-in flex-col overflow-hidden bg-surface shadow-2xl focus:outline-none sm:h-auto sm:max-h-[92vh] sm:max-w-3xl sm:animate-pop-in sm:rounded-2xl sm:border sm:border-line 2xl:max-w-5xl"
       >
         <button
           onClick={onClose}
@@ -58,9 +58,9 @@ const ProjectModal = ({ project, onClose }) => {
           <FaTimes className="h-4 w-4" />
         </button>
 
-        <div className="overflow-y-auto">
-          {image && <img src={image} alt={`${title} screenshot`} className="w-full border-b border-line bg-surface-2 object-contain" />}
-          <div className="space-y-6 p-6 sm:p-8">
+        <div className="flex-1 overflow-y-auto">
+          {image && <img src={image} alt={`${title} screenshot`} className="max-h-[50vh] w-full border-b border-line bg-surface-2 object-contain" />}
+          <div className="space-y-6 p-5 sm:p-8">
             <h2 id="project-modal-title" className="text-2xl font-bold text-white sm:text-3xl">{title}</h2>
 
             <div className="flex flex-wrap gap-2">
