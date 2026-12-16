@@ -2,7 +2,7 @@
   {
     "id": 0,
     "title": "Transferer",
-    "summary": "A cross-platform desktop app for sharing files between computers on the same local network. Computers find each other automatically, and you browse and download files with no setup or cloud service.",
+    "summary": "A desktop and Android app for sharing files between devices on the same local network. Devices find each other automatically, and you browse, download and upload files with no setup or cloud service.",
     "technologies": [
       "Go",
       "Wails",
@@ -18,8 +18,8 @@
     "liveLink": "https://github.com/ryurukov2/transferer/releases",
     "liveLabel": "Download",
     "image": "transferer.png",
-    "extendedSummary": "Transferer is a desktop app for moving files between computers on a local network. One computer shares a folder, and the others find it automatically with a UDP broadcast, connect, and browse and download files through a simple TCP protocol that I designed. The sharing side shows a live activity feed of connected computers and downloads, and downloads show progress and can be cancelled. The backend is written in Go, and the interface is built with React and Tailwind, packaged as a native app with Wails. The shared and save folders are kept between launches, and it runs on both Linux and Windows.",
-    "exampleData": "Transferer is a desktop app, so there is no live demo. Download the latest build for your system from the GitHub releases page, run it on two computers on the same network, share a folder on one and connect from the other."
+    "extendedSummary": "Transferer moves files between computers and phones on a local network. One device shares a folder, and the others find it automatically with a UDP broadcast, then browse it and download single files or whole folders through a plain-text TCP protocol that I designed. Uploads are opt-in, with multi-file picking and drag and drop, and an optional pairing code keeps out casual visitors, with slowdowns and code rotation against brute-force guessing. Interrupted downloads resume where they stopped, a transfer history records recent activity, and every path is checked so symlinks or '..' can't reach outside the shared folder. The Go core runs the desktop app through Wails, with a React and Tailwind interface, and the same core powers an Android client built with Capacitor and gomobile, which also adds 'Share to Transferer' from other apps.",
+    "exampleData": "Transferer is a native app, so there is no live demo. Download the latest Linux or Windows build from the GitHub releases page (or build the Android APK from source), run it on two devices on the same network, share a folder on one and connect from the other."
   },
   {
     "id": 1,
