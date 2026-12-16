@@ -34,6 +34,9 @@ const ProjectCard = ({ project, onOpen }) => {
           src={image}
           alt={`${title} screenshot`}
           loading="lazy"
+          decoding="async"
+          width="1280"
+          height="720"
           className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105 group-[.is-pressed]:scale-105"
         />}
       </div>

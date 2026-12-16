@@ -62,7 +62,7 @@ const ProjectModal = ({ project, onClose, returnFocus }) => {
         </button>
 
         <div className="flex-1 overflow-y-auto">
-          {image && <img src={image} alt={`${title} screenshot`} className="max-h-[50vh] w-full border-b border-line bg-surface-2 object-contain" />}
+          {image && <img src={image} alt={`${title} screenshot`} decoding="async" className="max-h-[50vh] w-full border-b border-line bg-surface-2 object-contain" />}
           <div className="space-y-6 p-5 sm:p-8">
             <h2 id="project-modal-title" className="text-2xl font-bold text-white sm:text-3xl">{title}</h2>
 
