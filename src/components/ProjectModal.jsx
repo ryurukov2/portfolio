@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaLock } from "react-icons/fa";
 import TechBadge from "./TechBadge";
 
-const ProjectModal = ({ project, onClose }) => {
+const ProjectModal = ({ project, onClose, returnFocus }) => {
   const dialogRef = useRef(null);
 
   useEffect(() => {
+    const opener = returnFocus?.current;
     const previouslyFocused = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -14,11 +15,13 @@ const ProjectModal = ({ project, onClose }) => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll("a[href], button");
+        const focusables = dialogRef.current.querySelectorAll("a[href], button, [tabindex]:not([tabindex='-1'])");
         if (!focusables.length) return;
+        // Focus starts on the dialog itself; wrap from there too.
+        const onDialog = document.activeElement === dialogRef.current;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && (document.activeElement === first || onDialog)) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -31,9 +34,9 @@ const ProjectModal = ({ project, onClose }) => {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
-      previouslyFocused?.focus?.();
+      (opener ?? previouslyFocused)?.focus?.();
     };
-  }, [onClose]);
+  }, [onClose, returnFocus]);
 
   const { title, image, extendedSummary, exampleData, hostedOn, technologies, liveLink, repos } = project;
 

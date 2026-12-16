@@ -10,15 +10,16 @@ const ProjectCard = ({ project, onOpen }) => {
   const [pressed, setPressed] = useState(false);
   const pointerType = useRef("mouse");
   const timer = useRef(null);
+  const titleRef = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const open = () => {
-    if (pointerType.current !== "touch") return onOpen();
+    if (pointerType.current !== "touch") return onOpen(titleRef.current);
     setPressed(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       setPressed(false);
-      onOpen();
+      onOpen(titleRef.current);
     }, TAP_DELAY);
   };
 
@@ -39,6 +40,7 @@ const ProjectCard = ({ project, onOpen }) => {
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-semibold text-white">
           <button
+            ref={titleRef}
             type="button"
             className="text-left focus:outline-none focus-visible:underline"
             onClick={(e) => {

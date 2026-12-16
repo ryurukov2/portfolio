@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 import { useReveal } from "../hooks/useReveal";
@@ -44,6 +44,12 @@ const Projects = () => {
     if (projects || error) finishInitialScroll();
   }, [projects, error]);
 
+  // The card's title button that opened the modal gets focus back when it closes.
+  const opener = useRef(null);
+  const open = (project, el) => {
+    opener.current = el;
+    setSelected(project);
+  };
   const close = useCallback(() => setSelected(null), []);
   const ref = useReveal();
 
@@ -58,7 +64,7 @@ const Projects = () => {
         </p>
         <div className="project-grid mt-12">
           {projects?.map((project) => (
-            <ProjectCard key={project.id} project={project} onOpen={() => setSelected(project)} />
+            <ProjectCard key={project.id} project={project} onOpen={(el) => open(project, el)} />
           ))}
           {!projects &&
             !error &&
@@ -71,7 +77,7 @@ const Projects = () => {
           </p>
         )}
       </div>
-      {selected && <ProjectModal project={selected} onClose={close} />}
+      {selected && <ProjectModal project={selected} onClose={close} returnFocus={opener} />}
     </section>
   );
 };
