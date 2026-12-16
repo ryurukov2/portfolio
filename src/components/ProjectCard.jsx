@@ -1,19 +1,39 @@
 import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
 import TechBadge from "./TechBadge";
+
+// Touch screens have no hover, so a tap plays the hover lift briefly before the modal opens.
+const TAP_DELAY = 180;
 
 const ProjectCard = ({ project, onOpen }) => {
   const { title, summary, technologies, repos, liveLink, image } = project;
+  const [pressed, setPressed] = useState(false);
+  const pointerType = useRef("mouse");
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const open = () => {
+    if (pointerType.current !== "touch") return onOpen();
+    setPressed(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      setPressed(false);
+      onOpen();
+    }, TAP_DELAY);
+  };
+
   return (
     <article
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-slate-500 hover:shadow-2xl hover:shadow-black/40"
-      onClick={onOpen}
+      className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-slate-500 hover:shadow-2xl hover:shadow-black/40 ${pressed ? "is-pressed -translate-y-1 border-slate-500 shadow-2xl shadow-black/40" : ""}`}
+      onPointerDown={(e) => (pointerType.current = e.pointerType)}
+      onClick={open}
     >
       <div className="aspect-video overflow-hidden border-b border-line bg-surface-2">
         {image && <img
           src={image}
           alt={`${title} screenshot`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105 group-[.is-pressed]:scale-105"
         />}
       </div>
       <div className="flex flex-1 flex-col p-6">
@@ -23,7 +43,7 @@ const ProjectCard = ({ project, onOpen }) => {
             className="text-left focus:outline-none focus-visible:underline"
             onClick={(e) => {
               e.stopPropagation();
-              onOpen();
+              open();
             }}
           >
             {title}
