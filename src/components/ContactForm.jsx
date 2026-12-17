@@ -18,6 +18,11 @@ const ContactForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // `required` lets whitespace-only text through
+    if (!form.name.trim() || !form.message.trim()) {
+      setStatus({ state: "error", message: "Please fill in your name and a message." });
+      return;
+    }
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
       console.error("EmailJS env vars are missing (VITE_EMAILJS_SERVICE_ID / TEMPLATE_ID / USER_ID).");
       setStatus({ state: "error", message: `The contact form isn't configured right now. Please email me directly at ${EMAIL}.` });
