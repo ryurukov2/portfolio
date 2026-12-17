@@ -59,16 +59,16 @@ const ContactForm = () => {
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-slate-300">Name</span>
-              <input name="name" type="text" value={form.name} onChange={update} required autoComplete="name" className="input" placeholder="Jane Doe" />
+              <input name="name" type="text" value={form.name} onChange={update} required maxLength={100} autoComplete="name" className="input" placeholder="Jane Doe" />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-slate-300">Email</span>
-              <input name="email" type="email" value={form.email} onChange={update} required autoComplete="email" className="input" placeholder="jane@example.com" />
+              <input name="email" type="email" value={form.email} onChange={update} required maxLength={254} autoComplete="email" className="input" placeholder="jane@example.com" />
             </label>
           </div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-slate-300">Message</span>
-            <textarea name="message" value={form.message} onChange={update} required rows={5} className="input resize-y" placeholder="What would you like to talk about?" />
+            <textarea name="message" value={form.message} onChange={update} required maxLength={5000} rows={5} className="input resize-y" placeholder="What would you like to talk about?" />
           </label>
           <button type="submit" disabled={sending} className="btn-primary w-full py-3 disabled:cursor-wait disabled:opacity-60">
             {sending ? "Sending…" : "Send message"}
