@@ -33,7 +33,8 @@ const Projects = () => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((data) => setProjects(data.map(normalize)))
+      // a half-edited entry without a title would render as an empty card: skip it
+      .then((data) => setProjects(data.filter((p) => p?.title).map(normalize)))
       .catch((err) => {
         console.error("Failed to load projects.json:", err);
         setError(true);
