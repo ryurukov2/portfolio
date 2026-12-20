@@ -25,7 +25,8 @@ const Projects = () => {
   const [error, setError] = useState(false);
   const [selected, setSelected] = useState(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(false);
     // no-cache: always revalidate so edits to projects.json show up on the next visit.
     fetch(DATA_URL, { cache: "no-cache" })
       .then((res) => {
@@ -38,6 +39,7 @@ const Projects = () => {
         setError(true);
       });
   }, []);
+  useEffect(load, [load]);
   // Once the cards are in (or failed to load), the page has its final height:
   // scroll to the section from the URL the page was opened with. See lib/initialScroll.js.
   useEffect(() => {
@@ -72,8 +74,11 @@ const Projects = () => {
         </div>
         {error && (
           <p className="mt-6 text-slate-400">
-            Projects couldn&apos;t be loaded right now. Please refresh, or see them on{" "}
-            <a href="https://github.com/ryurukov2" className="text-accent underline">GitHub</a>.
+            Projects couldn&apos;t be loaded right now.{" "}
+            <button type="button" onClick={load} className="text-accent underline">
+              Try again
+            </button>
+            , or see them on <a href="https://github.com/ryurukov2" className="text-accent underline">GitHub</a>.
           </p>
         )}
       </div>
